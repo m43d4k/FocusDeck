@@ -1,0 +1,38 @@
+# FocusDeck config (TOML)
+# Place this file at:
+#   ~/.config/focus-deck/apps.toml
+# or in the same directory as focusdeck.py.
+#
+# How it works:
+# - [app_ids] defines a shared pool of "alias -> bundle id" mappings.
+# - Each profile maps slot numbers to aliases.
+# - Only bundle IDs are accepted as values (strings).
+# - Allowed alias name pattern: [A-Za-z0-9_][A-Za-z0-9_-]
+
+[settings]
+# Default active profile name
+profile      = "default"
+# Launch policy when the target app is not running:
+#   "never" (default)  -> do not launch
+#   "always"           -> launch first, then focus
+start_policy = "never"
+
+# --- Profile: default (4 slots) ---
+[profiles.default.settings]
+max_slots = 4
+
+[profiles.default.slots]
+1 = "finder"
+2 = "safari"
+3 = "terminal"
+4 = ""
+
+# --- Shared app pool (alias → bundle id) ---
+[app_ids]
+
+# === Core macOS Apps ===
+finder    = "com.apple.finder"
+safari    = "com.apple.Safari"
+terminal  = "com.googlecode.iterm2"      # iTerm2 (common); change to "com.apple.Terminal" if needed
+notes     = "com.apple.Notes"
+system_settings = "com.apple.systempreferences"
